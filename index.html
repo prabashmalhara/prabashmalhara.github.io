@@ -1,600 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prabash Rathnayaka — Computer Engineering</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prabash Rathnayaka | Computer Engineering &amp; Embedded Systems</title>
+<meta name="description" content="Prabash Rathnayaka’s computer engineering portfolio at the University of Peradeniya. Explore seL4 timing experiments, EtherCAT networking and embedded projects.">
+<meta name="theme-color" content="#101314">
+<link rel="canonical" href="https://prabashmalhara.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prabashmalhara.github.io/">
+<meta property="og:title" content="Prabash Rathnayaka | Computer Engineering">
+<meta property="og:description" content="Embedded systems and real-time computing, from off-grid LoRa devices to EtherCAT experiments on seL4.">
+<meta property="og:image" content="https://prabashmalhara.github.io/prabash-profile.jpeg">
+<meta property="og:image:alt" content="Prabash Rathnayaka outdoors">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --board: #0E1712;
-    --board-panel: #142019;
-    --board-panel-2: #182619;
-    --silk: #EDEAE0;
-    --silk-dim: #A9B3AA;
-    --solder: #7E948A;
-    --copper: #C9824B;
-    --copper-bright: #E3A469;
-    --signal: #7FD9C4;
-    --hairline: rgba(237,234,224,0.14);
-    --radius: 2px;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--board);
-    color:var(--silk);
-    font-family:'IBM Plex Sans', sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:'Space Grotesk', sans-serif;
-    margin:0;
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
-  a{color:inherit;}
-  .mono{font-family:'IBM Plex Mono', monospace;}
-
-  .wrap{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 32px;
-  }
-
-  /* -------- trace marker used as a structural section device -------- */
-  .trace-mark{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-bottom:28px;
-  }
-  .trace-mark .via{
-    width:9px;height:9px;
-    border-radius:50%;
-    background:var(--copper);
-    box-shadow:0 0 0 3px rgba(201,130,75,0.18);
-    flex:none;
-  }
-  .trace-mark .line{
-    height:1px;
-    width:40px;
-    background:var(--copper);
-    flex:none;
-  }
-  .trace-mark span.label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    color:var(--solder);
-    letter-spacing:0.02em;
-  }
-
-  /* -------------------------- nav -------------------------- */
-  header.nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(14,23,18,0.86);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--hairline);
-  }
-  .nav .wrap{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    height:64px;
-  }
-  .nav .mark{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:17px;
-    display:flex;
-    align-items:center;
-    gap:9px;
-  }
-  .nav .mark .dot{
-    width:8px;height:8px;border-radius:50%;
-    background:var(--signal);
-  }
-  .nav ul{
-    list-style:none;
-    display:flex;
-    gap:30px;
-    margin:0;padding:0;
-    font-size:14.5px;
-  }
-  .nav a{
-    text-decoration:none;
-    color:var(--silk-dim);
-    transition:color .15s ease;
-  }
-  .nav a:hover{color:var(--copper-bright);}
-
-  /* -------------------------- hero -------------------------- */
-  .hero{
-    position:relative;
-    padding:100px 0 90px;
-    overflow:hidden;
-  }
-  .hero .wrap{
-    position:relative;
-    display:grid;
-    grid-template-columns:1.15fr 0.85fr;
-    gap:48px;
-    align-items:center;
-  }
-  .hero-eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    color:var(--solder);
-    margin-bottom:18px;
-  }
-  .hero h1{
-    font-size:clamp(36px, 5vw, 58px);
-    line-height:1.06;
-    color:var(--silk);
-  }
-  .hero h1 .accent{color:var(--copper-bright);}
-  .hero p.lede{
-    margin-top:22px;
-    max-width:48ch;
-    color:var(--silk-dim);
-    font-size:17px;
-  }
-  .hero .cta-row{
-    margin-top:34px;
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:12px 22px;
-    font-size:14.5px;
-    font-weight:500;
-    text-decoration:none;
-    border-radius:var(--radius);
-    transition:transform .15s ease, background .15s ease, border-color .15s ease;
-  }
-  .btn-solid{
-    background:var(--copper);
-    color:#12190F;
-  }
-  .btn-solid:hover{background:var(--copper-bright);}
-  .btn-line{
-    border:1px solid var(--hairline);
-    color:var(--silk);
-  }
-  .btn-line:hover{border-color:var(--copper);}
-
-  /* photo mounted like a component on the board */
-  .photo-mount{
-    position:relative;
-    justify-self:end;
-    width:100%;
-    max-width:320px;
-  }
-  .photo-mount .frame{
-    position:relative;
-    border:1px solid var(--hairline);
-    background:var(--board-panel);
-    padding:14px;
-  }
-  .photo-mount .frame::before{
-    content:"";
-    position:absolute; top:-1px; left:-1px;
-    width:16px; height:16px;
-    border-top:2px solid var(--copper);
-    border-left:2px solid var(--copper);
-  }
-  .photo-mount .frame::after{
-    content:"";
-    position:absolute; bottom:-1px; right:-1px;
-    width:16px; height:16px;
-    border-bottom:2px solid var(--copper);
-    border-right:2px solid var(--copper);
-  }
-  .photo-mount img{
-    display:block;
-    width:100%;
-    aspect-ratio:1/1;
-    object-fit:cover;
-    filter:grayscale(0.15) contrast(1.03);
-  }
-  .photo-mount .pin{
-    position:absolute;
-    width:8px; height:8px; border-radius:50%;
-    background:var(--copper);
-  }
-  .photo-mount .pin.tl{top:-4px; left:24px;}
-  .photo-mount .pin.br{bottom:-4px; right:24px;}
-  .photo-mount .tag{
-    margin-top:14px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--solder);
-    display:flex;
-    justify-content:space-between;
-  }
-
-  /* -------------------------- about -------------------------- */
-  section{padding:92px 0;}
-  .about .wrap{
-    display:grid;
-    grid-template-columns:1.3fr 0.9fr;
-    gap:64px;
-  }
-  .about h2{font-size:28px; margin-bottom:22px;}
-  .about p{color:var(--silk-dim); max-width:60ch; margin:0 0 16px;}
-
-  .datasheet{
-    border:1px solid var(--hairline);
-    background:var(--board-panel);
-    padding:26px 28px;
-    position:relative;
-  }
-  .datasheet::before{
-    content:"";
-    position:absolute; top:-1px; left:-1px;
-    width:14px; height:14px;
-    border-top:2px solid var(--copper);
-    border-left:2px solid var(--copper);
-  }
-  .datasheet::after{
-    content:"";
-    position:absolute; bottom:-1px; right:-1px;
-    width:14px; height:14px;
-    border-bottom:2px solid var(--copper);
-    border-right:2px solid var(--copper);
-  }
-  .datasheet .row{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    padding:11px 0;
-    border-bottom:1px solid var(--hairline);
-    font-size:14.5px;
-  }
-  .datasheet .row:last-child{border-bottom:none;}
-  .datasheet .row .k{color:var(--solder); flex:none;}
-  .datasheet .row .v{font-family:'IBM Plex Mono', monospace; color:var(--silk); text-align:right;}
-
-  /* -------------------------- skills -------------------------- */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:40px 32px;
-  }
-  .skill-col h3{
-    font-size:17px;
-    margin-bottom:14px;
-    color:var(--silk);
-  }
-  .chips{display:flex; flex-wrap:wrap; gap:9px;}
-  .chip{
-    border:1px solid var(--hairline);
-    padding:7px 12px;
-    font-size:13px;
-    font-family:'IBM Plex Mono', monospace;
-    color:var(--silk-dim);
-    border-radius:var(--radius);
-    transition:border-color .15s ease, color .15s ease;
-  }
-  .chip:hover{border-color:var(--copper); color:var(--silk);}
-
-  /* -------------------------- work -------------------------- */
-  .work-list{display:flex; flex-direction:column; gap:1px; background:var(--hairline);}
-  .work-item{
-    background:var(--board);
-    padding:34px 0;
-    display:grid;
-    grid-template-columns:1.4fr 1fr;
-    gap:40px;
-  }
-  .work-item h3{font-size:21px; margin-bottom:6px;}
-  .work-item .status{
-    display:inline-block;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--signal);
-    margin-bottom:10px;
-  }
-  .work-item ul{
-    margin:0; padding-left:18px;
-    color:var(--silk-dim);
-    max-width:54ch;
-  }
-  .work-item li{margin-bottom:6px;}
-  .work-meta{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px 20px;
-    align-content:start;
-  }
-  .work-meta .field .k{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--solder);
-    display:block;
-    margin-bottom:4px;
-  }
-  .work-meta .field .v{font-size:14px; color:var(--silk);}
-
-  /* -------------------------- experience timeline -------------------------- */
-  .timeline{position:relative; padding-left:28px;}
-  .timeline::before{
-    content:"";
-    position:absolute; left:4px; top:6px; bottom:6px;
-    width:1px;
-    background:var(--hairline);
-  }
-  .tl-item{position:relative; padding-bottom:40px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:"";
-    position:absolute; left:-28px; top:5px;
-    width:9px; height:9px; border-radius:50%;
-    background:var(--board);
-    border:2px solid var(--copper);
-  }
-  .tl-item .yr{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    color:var(--solder);
-    margin-bottom:6px;
-  }
-  .tl-item h3{font-size:17px; margin-bottom:6px;}
-  .tl-item p{color:var(--silk-dim); margin:0; max-width:58ch;}
-
-  /* -------------------------- contact -------------------------- */
-  .contact{
-    background:var(--board-panel);
-    border-top:1px solid var(--hairline);
-  }
-  .contact .wrap{
-    display:grid;
-    grid-template-columns:1.2fr 1fr;
-    gap:40px;
-    align-items:end;
-  }
-  .contact h2{font-size:30px; max-width:16ch;}
-  .contact-links{display:flex; flex-direction:column; gap:14px; align-items:flex-start;}
-  .contact-links a{
-    text-decoration:none;
-    font-size:15px;
-    color:var(--silk-dim);
-    border-bottom:1px solid transparent;
-    transition:color .15s ease, border-color .15s ease;
-  }
-  .contact-links a:hover{color:var(--copper-bright); border-color:var(--copper);}
-
-  footer{
-    padding:26px 0 40px;
-    font-size:12.5px;
-    color:var(--solder);
-    font-family:'IBM Plex Mono', monospace;
-  }
-
-  @media (max-width:840px){
-    .nav ul{display:none;}
-    .hero .wrap{grid-template-columns:1fr;}
-    .photo-mount{justify-self:start; margin-top:36px; max-width:220px;}
-    .about .wrap{grid-template-columns:1fr;}
-    .skills-grid{grid-template-columns:1fr 1fr; gap:30px 24px;}
-    .work-item{grid-template-columns:1fr;}
-    .contact .wrap{grid-template-columns:1fr;}
-    section{padding:60px 0;}
-    .hero{padding:70px 0 56px;}
-  }
-  @media (max-width:520px){
-    .skills-grid{grid-template-columns:1fr;}
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/css/portfolio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Prabash Rathnayaka","url":"https://prabashmalhara.github.io/","image":"https://prabashmalhara.github.io/prabash-profile.jpeg","affiliation":{"@type":"CollegeOrUniversity","name":"University of Peradeniya"},"sameAs":["https://github.com/prabashmalhara","https://www.linkedin.com/in/prabash-rathnayaka-4072a330a/"]}
+</script>
+<script defer src="assets/js/navigation.js"></script>
 </head>
-<body>
-
-<header class="nav">
-  <div class="wrap">
-    <div class="mark"><span class="dot"></span>P. Rathnayaka</div>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#work">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+<body id="top">
+<a class="skip" href="#about">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="#top" aria-label="Prabash Rathnayaka home"><img src="favicon.svg" alt="" width="34" height="34">P. Rathnayaka</a>
+<button hidden type="button" aria-expanded="false" aria-controls="links">Menu <span aria-hidden="true">☰</span></button>
+<div id="links">
+<a href="#research">Research</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="contact-link" href="#contact">Contact <span aria-hidden="true">↘</span></a>
+</div>
+</nav>
 </header>
-
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <div class="hero-eyebrow mono">Computer engineering undergraduate · University of Peradeniya</div>
-      <h1>Building at the edge<br>of hardware and<br><span class="accent">software.</span></h1>
-      <p class="lede">Prabash Rathnayaka designs IoT safety systems, full-stack web apps, and low-level processors — drawn to problems that sit between a sensor, a circuit, and a line of code.</p>
-      <div class="cta-row">
-        <a class="btn btn-solid" href="#work">See the projects</a>
-        <a class="btn btn-line" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <div class="photo-mount">
-      <span class="pin tl"></span>
-      <div class="frame">
-        <img src="prabash-profile.jpeg" alt="Prabash Rathnayaka">
-      </div>
-      <span class="pin br"></span>
-      <div class="tag"><span>colombo, Sri Lanka</span><span>2023</span></div>
-    </div>
-  </div>
+<main>
+<section id="about" class="wrap hero">
+<div>
+<p class="eyebrow">Computer engineering undergraduate</p>
+<h1>Prabash<br>Rathnayaka<span>.</span></h1>
+<p class="lede">I build embedded systems and study how reliably they communicate. My final-year research at the University of Peradeniya explores real-time Ethernet on seL4.</p>
+<div class="actions"><a class="primary" href="#research">Explore research <span aria-hidden="true">↓</span></a><a class="secondary" href="#work">View projects</a></div>
+<div class="links social"><a href="https://github.com/prabashmalhara">GitHub</a><a href="https://www.linkedin.com/in/prabash-rathnayaka-4072a330a/">LinkedIn</a></div>
+</div>
+<figure class="portrait">
+<div class="frame"><img src="prabash-profile.jpeg" alt="Prabash Rathnayaka" width="400" height="400"></div>
+<figcaption><span>Sri Lanka</span><span>University of Peradeniya</span></figcaption>
+</figure>
 </section>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <div>
-      <div class="trace-mark"><span class="via"></span><span class="line"></span><span class="label">about</span></div>
-      <h2>Curious across the whole stack, not just one layer of it.</h2>
-      <p>I'm a Computer Engineering undergraduate at the University of Peradeniya, currently exploring IoT, full-stack development, artificial intelligence, cybersecurity, and biomedical computing. Most of what I build starts with a real problem — a hiker who needs to be found, an event nobody can keep track of, a processor I want to understand by building one myself.</p>
-      <p>I like projects that force hardware and software to cooperate: sensor data that has to reach a dashboard in real time, or a control unit that has to behave exactly as specified. Outside coursework, I'm picking up PyTorch, Docker, and GPU computing to push further into applied ML.</p>
-    </div>
-    <div class="datasheet">
-      <div class="row"><span class="k">Based in</span><span class="v">Kandy, Sri Lanka</span></div>
-      <div class="row"><span class="k">Program</span><span class="v">B.Sc. Eng (Hons), Computer Eng.</span></div>
-      <div class="row"><span class="k">Institution</span><span class="v">University of Peradeniya</span></div>
-      <div class="row"><span class="k">Cohort</span><span class="v">2024 – Present</span></div>
-      <div class="row"><span class="k">Current GPA</span><span class="v">2.936 / 4.00</span></div>
-      <div class="row"><span class="k">Interests</span><span class="v">IoT · AI · Cybersecurity</span></div>
-    </div>
-  </div>
+<section id="research" class="band">
+<div class="wrap">
+<p class="label">01 / Final-year research · Group 19</p>
+<h2>EtherCAT on seL4</h2>
+<div class="research">
+<div>
+<p class="question">How much does timing vary when an industrial controller runs in an isolated system?</p>
+<p>I ran ARM64 QEMU experiments with Microkit and the seL4 Device Driver Framework (sDDF). I measured communication between protection domains, tested timer jitter and wrote a C client that sends EtherCAT broadcast reads.</p>
+<p>The client checked simulated responses for the wrong datagram index, working counter and application layer status. Our next research question is how the complete system behaves on physical hardware.</p>
+<div class="links"><a href="https://github.com/Sahan70-1/ethercat-sel4/blob/main/results/sel4/README.md">My 11 experiments</a><a href="https://github.com/Sahan70-1/ethercat-sel4">Repository</a><a href="https://github.com/Sahan70-1/ethercat-sel4/pull/3">Merged PR</a></div>
+</div>
+<figure class="panel">
+<figcaption class="mono">Experiment 06 · Simulated round trip</figcaption>
+<div class="flow"><span>seL4 client</span><span class="sr">exchanges frames with</span><b aria-hidden="true">⇄</b><span>sDDF VirtIO</span><span class="sr">exchanges frames with</span><b aria-hidden="true">⇄</b><span>Linux responder</span></div>
+<hr>
+<p class="mono">Experiment 05 · 1 ms timer period</p>
+<p>Six runs, each with 10,000 measured callbacks.</p>
+<table><caption class="sr">Total skipped deadlines for each QEMU timing model</caption>
+<thead><tr><th>QEMU timing</th><th>Skipped deadlines</th></tr></thead>
+<tbody><tr><th scope="row">Default</th><td>57,676</td></tr><tr><th scope="row">Instruction-counted</th><td>0</td></tr></tbody></table>
+<p class="fine">The 99th percentile of lateness was 4.768 µs in instruction-counted virtual time. The timer test does not measure network latency or establish hardware timing guarantees.</p>
+<div class="links"><a href="https://github.com/Sahan70-1/ethercat-sel4/blob/main/results/sel4/05-timer-jitter/six-run-analysis.txt">Benchmark data</a></div>
+</figure>
+</div>
+</div>
 </section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="trace-mark"><span class="via"></span><span class="line"></span><span class="label">skills</span></div>
-    <div class="skills-grid">
-      <div class="skill-col">
-        <h3>Languages &amp; software</h3>
-        <div class="chips">
-          <span class="chip">C</span>
-          <span class="chip">Python</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">Verilog HDL</span>
-          <span class="chip">React / Vite</span>
-          <span class="chip">Node.js / Express</span>
-          <span class="chip">Supabase / PostgreSQL</span>
-          <span class="chip">Tailwind CSS</span>
-        </div>
-      </div>
-      <div class="skill-col">
-        <h3>Embedded, IoT &amp; hardware</h3>
-        <div class="chips">
-          <span class="chip">Atmega / Arduino</span>
-          <span class="chip">GPS modules</span>
-          <span class="chip">LoRa</span>
-          <span class="chip">Bluetooth / WiFi</span>
-          <span class="chip">Sensor integration</span>
-          <span class="chip">Digital logic design</span>
-          <span class="chip">ALU / register file design</span>
-        </div>
-      </div>
-      <div class="skill-col">
-        <h3>AI, networks &amp; tools</h3>
-        <div class="chips">
-          <span class="chip">NumPy / Pandas</span>
-          <span class="chip">Scikit-learn</span>
-          <span class="chip">TCP/IP</span>
-          <span class="chip">Linux basics</span>
-          <span class="chip">Secure API design</span>
-          <span class="chip">Git / GitHub</span>
-          <span class="chip">Currently learning: PyTorch, Docker, GPU computing</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="work" class="wrap block">
+<p class="label">02 / Engineering portfolio</p><h2>Selected projects</h2>
+<article>
+<div><small>Embedded systems · Team project</small><h3>Mountain Climber Health &amp; GPS Tracker</h3></div>
+<div><p>Our team built a way for climbers to send GPS updates and SOS alerts to basecamp beyond cellular coverage. ESP32 nodes exchange LoRa messages with a base station connected to a Flask dashboard. I worked on project documentation and integrated team updates.</p>
+<p class="tech">ESP32 · LoRa · GPS · C++ · Flask · Flutter</p>
+<div class="links"><a href="https://projects.ce.pdn.ac.lk/3yp/e21/Mountain-Climber-Health-and-GPS-Tracker/">Project page</a><a href="https://github.com/cepdnaclk/e21-3yp-Mountain-Climber-Health-and-GPS-Tracker">Repository</a></div></div>
+</article>
+<article>
+<div><small>Web application · Collaboration</small><h3>PhysioTrack</h3></div>
+<div><p>I built the patient workflow for an AI-assisted physiotherapy application. I connected exercise prescriptions to browser camera sessions, added patient authentication and integrated the team’s AI pipeline with the web application.</p>
+<p class="tech">React · FastAPI · PostgreSQL · Browser camera API</p>
+<div class="links"><a href="https://github.com/suvini2001/AI-based-Physiotherapy-project-">Repository</a><a href="https://github.com/suvini2001/AI-based-Physiotherapy-project-/pull/12">Patient workflow</a><a href="https://github.com/suvini2001/AI-based-Physiotherapy-project-/pull/18">AI integration</a></div></div>
+</article>
+<article>
+<div><small>Computer architecture · Solo project</small><h3>8-bit single-cycle processor</h3></div>
+<div><p>I’m designing an 8-bit CPU in Verilog to trace how an instruction moves through the datapath. The design connects the control unit, register file, ALU and memory. My focus is checking the control signals and register updates in simulation.</p>
+<p class="tech">Verilog HDL · Digital logic · Simulation</p></div>
+</article>
+<article>
+<div><small>Full-stack development</small><h3>Summit Gear Portal</h3></div>
+<div><p>I built a portal for managing tracking hardware after purchase. Customers register a device by serial number. Administrators review registrations and manage access to firmware downloads.</p>
+<p class="tech">Next.js · TypeScript · React · Supabase · Tailwind CSS</p>
+<div class="links"><a href="https://summit-gear-portal.vercel.app/">Live demo</a><a href="https://github.com/prabashmalhara/summit-gear-portal">Repository</a></div></div>
+</article>
+<article>
+<div><small>Web development · Team project</small><h3>PeraVerse events dashboard</h3></div>
+<div><p>I built the event list for a university events platform. Students can filter events by category, view details, record attendance and leave ratings or comments. I connected the dashboard to PostgreSQL through Supabase.</p>
+<p class="tech">React · Vite · Node.js · Express · PostgreSQL</p></div>
+</article>
 </section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="trace-mark"><span class="via"></span><span class="line"></span><span class="label">selected projects</span></div>
-    <div class="work-list">
-      <div class="work-item">
-        <div>
-          <span class="status mono">● Ongoing</span>
-          <h3>Mountain Climber Health &amp; GPS Tracker</h3>
-          <ul>
-            <li>IoT-based safety system for mountaineers, monitoring heart rate, temperature, and GPS location in real time.</li>
-            <li>LoRa-based communication transmits emergency alerts with GPS coordinates during critical health events.</li>
-            <li>WiFi connectivity powers a live dashboard for continuous health and location monitoring.</li>
-          </ul>
-        </div>
-        <div class="work-meta">
-          <div class="field"><span class="k">Role</span><span class="v">Builder</span></div>
-          <div class="field"><span class="k">Year</span><span class="v">Ongoing</span></div>
-          <div class="field"><span class="k">Stack</span><span class="v">Atmega, GPS, LoRa, Bluetooth</span></div>
-          <div class="field"><span class="k">Focus</span><span class="v">Outdoor safety, distress signaling</span></div>
-        </div>
-      </div>
-      <div class="work-item">
-        <div>
-          <span class="status mono">● Shipped, 2025</span>
-          <h3>PeraVerse Event List Page</h3>
-          <ul>
-            <li>Full-stack event management app for browsing and interacting with university events.</li>
-            <li>Built the Events Dashboard — viewing details, marking attendance, rating, commenting, and category filters.</li>
-            <li>Connected the app to a Supabase PostgreSQL database for events, categories, attendance, and ratings.</li>
-          </ul>
-        </div>
-        <div class="work-meta">
-          <div class="field"><span class="k">Role</span><span class="v">Contributor</span></div>
-          <div class="field"><span class="k">Year</span><span class="v">2025</span></div>
-          <div class="field"><span class="k">Stack</span><span class="v">React, Vite, Node.js, Express</span></div>
-          <div class="field"><span class="k">Focus</span><span class="v">Responsive frontend, REST APIs</span></div>
-        </div>
-      </div>
-      <div class="work-item">
-        <div>
-          <span class="status mono">● In progress, 2024</span>
-          <h3>8-bit Single-Cycle Processor</h3>
-          <ul>
-            <li>Designing an 8-bit single-cycle processor in Verilog HDL as a computer architecture deep-dive.</li>
-            <li>Implementing core CPU components: ALU, register file, control unit, instruction and data memory.</li>
-            <li>Exploring simulation-based verification and basic cache design.</li>
-          </ul>
-        </div>
-        <div class="work-meta">
-          <div class="field"><span class="k">Role</span><span class="v">Solo project</span></div>
-          <div class="field"><span class="k">Year</span><span class="v">2024</span></div>
-          <div class="field"><span class="k">Stack</span><span class="v">Verilog HDL</span></div>
-          <div class="field"><span class="k">Focus</span><span class="v">Computer architecture fundamentals</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="band" id="skills"><div class="wrap split">
+<div><p class="label">03 / Toolkit</p><h2>Technical skills</h2></div>
+<dl>
+<dt>Embedded systems</dt><dd>C, C++, ARM64, ESP32, Arduino, Microkit, seL4</dd>
+<dt>Hardware &amp; networking</dt><dd>Verilog HDL, digital logic, LoRa, TCP/IP, EtherCAT</dd>
+<dt>Applications &amp; data</dt><dd>Python, JavaScript, TypeScript, React, FastAPI, PostgreSQL</dd>
+<dt>Development &amp; analysis</dt><dd>Git, Linux, QEMU, NumPy, pandas, scikit-learn</dd>
+<dt>Currently learning</dt><dd>PyTorch, Docker and deploying machine learning models on edge devices</dd>
+</dl></div></section>
+<section class="wrap block" id="experience">
+<p class="label">04 / Background</p><h2>Experience &amp; education</h2>
+<article><small>2026 · University of Peradeniya</small><div><h3>Casual Instructor</h3><p>I helped students apply networking concepts to practical design problems in CO2080, Network Design Principles.</p></div></article>
+<article><small>2024 – Present · ACES</small><div><h3>Batch Member</h3><p>I supported student coordination and technical activities at EngEx 2025 with the Association of Computer Engineering Students.</p></div></article>
+<article><small>2024 – Present · University of Peradeniya</small><div><h3>B.Sc. Engineering Honours in Computer Engineering</h3><p>My coursework spans computer architecture, digital systems, embedded systems, networking, signal processing and machine learning.</p></div></article>
 </section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="trace-mark"><span class="via"></span><span class="line"></span><span class="label">experience &amp; activities</span></div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="yr mono">2026</div>
-        <h3>Casual Instructor — CO2080, Network Design Principles</h3>
-        <p>University of Peradeniya. Assisted in academic support activities for the course, helping students understand core networking concepts and practical design principles.</p>
-      </div>
-      <div class="tl-item">
-        <div class="yr mono">2024 — Present</div>
-        <h3>Batch Member, ACES</h3>
-        <p>Association of Computer Engineering Students, University of Peradeniya. Contributed to the EngEx 2025 exhibition through student coordination and technical activity support.</p>
-      </div>
-      <div class="tl-item">
-        <div class="yr mono">2024 — Present</div>
-        <h3>B.Sc. Engineering Honours, Computer Engineering</h3>
-        <p>University of Peradeniya, Sri Lanka. Coursework spans programming, data structures and algorithms, computer architecture, digital systems, databases, machine learning, signal processing, computer networks, and embedded systems.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Working on something with sensors, servers, or silicon?</h2>
-    <div class="contact-links">
-      <a href="mailto:prabshrv2001@gmail.com">prabshrv2001@gmail.com</a>
-      <a href="tel:+94703283223">+94 70 328 3223</a>
-      <a href="https://www.linkedin.com/in/prabash-rathnayaka-4072a330a/">linkedin.com/in/prabash-rathnayaka</a>
-      <a href="#">github.com/prabashmalhara</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">© 2026 Prabash Rathnayaka. colombo, Sri Lanka.</div>
-</footer>
-
+<section id="contact" class="band"><div class="wrap split">
+<div><p class="label">05 / Contact</p><h2>Get in touch</h2><p>I welcome conversations about embedded systems, real-time computing and engineering opportunities.</p></div>
+<div class="channels">
+<a href="mailto:prabashrv2001@gmail.com">prabashrv2001@gmail.com</a>
+<a href="tel:+94703283223">+94 70 328 3223</a>
+<div class="links"><a href="https://github.com/prabashmalhara">GitHub</a><a href="https://www.linkedin.com/in/prabash-rathnayaka-4072a330a/">LinkedIn</a></div></div>
+</div></section>
+</main>
+<footer class="wrap"><span>© 2026 Prabash Rathnayaka</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
